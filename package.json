@@ -1,6 +1,6 @@
 {
   "name": "fleapit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for AI agents: search torrents from curated sources, download via WebTorrent, and stream video straight to VLC.",
   "type": "module",
   "bin": {

@@ -1,4 +1,7 @@
-const TRACKERS = [
+// Local modification vs upstream torlink: exported so the engine can attach
+// these to every torrent it adds. A magnet handed to us by an agent often
+// carries no &tr= at all, leaving DHT as the only discovery path.
+export const TRACKERS = [
   "udp://tracker.opentrackr.org:1337/announce",
   "udp://open.demonii.com:1337/announce",
   "udp://tracker.openbittorrent.com:6969/announce",

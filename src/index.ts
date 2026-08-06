@@ -170,7 +170,7 @@ server.registerTool(
     },
   },
   async ({ infoHash }) => {
-    const torrent = requireTorrent(infoHash);
+    const torrent = await requireTorrent(infoHash);
     if (!torrent.ready) {
       return json({ note: "Metadata not fetched yet; file list unknown. Retry shortly." });
     }
@@ -205,7 +205,7 @@ server.registerTool(
     },
   },
   async ({ infoHash, action }) => {
-    const torrent = requireTorrent(infoHash);
+    const torrent = await requireTorrent(infoHash);
     const name = torrent.name || torrent.infoHash;
     switch (action) {
       case "pause":

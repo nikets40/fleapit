@@ -3,7 +3,7 @@
 import os from "node:os";
 import path from "node:path";
 import WebTorrent, { type Torrent, type TorrentFile } from "webtorrent";
-import { parseInput } from "./vendor/sources/magnet";
+import { parseInput, TRACKERS } from "./vendor/sources/magnet";
 import { formatBytes, formatBytesPerSec, formatEtaShort } from "./vendor/util/format";
 
 export const DEFAULT_DOWNLOAD_DIR =
@@ -60,12 +60,19 @@ export async function addTorrent(
   const { magnet, infoHash } = normalizeInput(input);
   const c = getClient();
 
-  const existing = c.get(infoHash);
+  // webtorrent 2.x: client.get() is async — forgetting the await makes the
+  // truthy pending Promise look like an existing torrent.
+  const existing = await c.get(infoHash);
   if (existing) {
     return { torrent: existing, alreadyAdded: true, metadataReady: existing.ready };
   }
 
-  const torrent = c.add(magnet, { path: downloadDir ?? DEFAULT_DOWNLOAD_DIR });
+  // announce is merged with whatever trackers the magnet already carries, so a
+  // bare "magnet:?xt=..." still finds peers instead of waiting on DHT alone.
+  const torrent = c.add(magnet, {
+    path: downloadDir ?? DEFAULT_DOWNLOAD_DIR,
+    announce: [...TRACKERS],
+  });
   const metadataReady = await new Promise<boolean>((resolve, reject) => {
     const timer = setTimeout(() => {
       cleanup();
@@ -92,8 +99,8 @@ export async function addTorrent(
   return { torrent, alreadyAdded: false, metadataReady };
 }
 
-export function requireTorrent(infoHash: string): Torrent {
-  const t = getClient().get(infoHash.toLowerCase());
+export async function requireTorrent(infoHash: string): Promise<Torrent> {
+  const t = await getClient().get(infoHash.toLowerCase());
   if (!t) {
     throw new Error(
       `No active torrent with infohash ${infoHash}. Use list_downloads to see what's active.`,

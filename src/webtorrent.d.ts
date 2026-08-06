@@ -71,7 +71,7 @@ declare module "webtorrent" {
       opts?: TorrentOptions,
       cb?: (torrent: Torrent) => void,
     ): Torrent;
-    get(torrentId: string): Torrent | null;
+    get(torrentId: string): Promise<Torrent | null>;
     remove(
       torrentId: string,
       opts?: { destroyStore?: boolean },
