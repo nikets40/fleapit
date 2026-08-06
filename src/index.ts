@@ -33,7 +33,12 @@ const CATEGORY_TO_GROUP: Record<string, SourceGroup | null> = {
   anime: "Anime",
 };
 
-const server = new McpServer({ name: "fleapit", version: "0.1.0" });
+// Replaced at build time from package.json (see tsup.config.ts) so the version
+// reported over MCP can't drift from the published one.
+declare const __FLEAPIT_VERSION__: string;
+const VERSION = typeof __FLEAPIT_VERSION__ === "string" ? __FLEAPIT_VERSION__ : "0.0.0-dev";
+
+const server = new McpServer({ name: "fleapit", version: VERSION });
 
 function json(data: unknown) {
   return { content: [{ type: "text" as const, text: JSON.stringify(data, null, 2) }] };

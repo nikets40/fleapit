@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "fleapit",
-      "source": "./",
+      "source": "./plugin",
       "description": "Search torrents from curated sources, download via WebTorrent, and stream video straight to VLC."
     }
   ]

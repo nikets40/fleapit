@@ -1,6 +1,6 @@
 {
   "name": "fleapit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search torrents from curated sources, download via WebTorrent, and stream video straight to VLC.",
   "author": {
     "name": "niket"
