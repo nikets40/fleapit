@@ -29,30 +29,14 @@ Once fleapit is hooked up, you just talk to your agent:
 - **Node.js ≥ 20**
 - **VLC** for streaming (`brew install --cask vlc` on macOS) — downloads work without it, and `stream_torrent` still returns a URL any player can open
 
-## Build
-
-```sh
-npm install
-npm run build
-```
-
-Produces `dist/index.js`, a self-contained entry point (deps resolved from `node_modules`).
-
 ## Hook it up to your agent
 
-The server speaks MCP over stdio, so it works with every MCP-capable agent. `<ROOT>` below is this repo's absolute path.
+fleapit is [on npm](https://www.npmjs.com/package/fleapit) — no clone, no build. The server speaks MCP over stdio, so it works with every MCP-capable agent.
 
-**Claude Code** (as a plain MCP server):
+**Claude Code**:
 
 ```sh
-claude mcp add fleapit -- node <ROOT>/dist/index.js
-```
-
-**Claude Code** (as a plugin, which also ships the `torrents` skill):
-
-```
-/plugin marketplace add <ROOT>
-/plugin install fleapit@niket-tools
+claude mcp add fleapit -- npx -y fleapit
 ```
 
 **Gemini CLI** — `~/.gemini/settings.json`:
@@ -60,7 +44,7 @@ claude mcp add fleapit -- node <ROOT>/dist/index.js
 ```json
 {
   "mcpServers": {
-    "fleapit": { "command": "node", "args": ["<ROOT>/dist/index.js"] }
+    "fleapit": { "command": "npx", "args": ["-y", "fleapit"] }
   }
 }
 ```
@@ -69,8 +53,8 @@ claude mcp add fleapit -- node <ROOT>/dist/index.js
 
 ```toml
 [mcp_servers.fleapit]
-command = "node"
-args = ["<ROOT>/dist/index.js"]
+command = "npx"
+args = ["-y", "fleapit"]
 ```
 
 **OpenCode** — `opencode.json`:
@@ -78,9 +62,16 @@ args = ["<ROOT>/dist/index.js"]
 ```json
 {
   "mcp": {
-    "fleapit": { "type": "local", "command": ["node", "<ROOT>/dist/index.js"] }
+    "fleapit": { "type": "local", "command": ["npx", "-y", "fleapit"] }
   }
 }
+```
+
+**Claude Code plugin** (also ships the `torrents` usage skill) — from a clone of this repo, after `npm install && npm run build`:
+
+```
+/plugin marketplace add <path-to-clone>
+/plugin install fleapit@niket-tools
 ```
 
 ## Tools
