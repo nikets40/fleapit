@@ -1,6 +1,10 @@
-# fleapit
+<p align="center">
+  <img src="assets/logo-flea.svg" alt="" width="112" height="112">
+</p>
 
-**The seediest cinema in your terminal.**
+<h1 align="center">fleapit</h1>
+
+<p align="center"><b>The seediest cinema in your terminal.</b></p>
 
 A *fleapit* is British slang for the scruffy neighborhood picture-house — sticky floors, creaky seats, but it played everything and everyone secretly loved it. This fleapit is an MCP server that lets any terminal AI agent find torrents, download them, and stream video straight to VLC. And yes: every show here is powered by seeders.
 
