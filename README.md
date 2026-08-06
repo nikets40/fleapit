@@ -67,10 +67,10 @@ args = ["-y", "fleapit"]
 }
 ```
 
-**Claude Code plugin** (also ships the `torrents` usage skill) — from a clone of this repo, after `npm install && npm run build`:
+**Claude Code plugin** — same MCP server, but also ships the `torrents` usage skill that teaches Claude when to search vs. download vs. stream. No clone, no build; paste both lines into Claude Code:
 
 ```
-/plugin marketplace add <path-to-clone>
+/plugin marketplace add nikets40/fleapit
 /plugin install fleapit@niket-tools
 ```
 
