@@ -1,0 +1,13 @@
+{
+  "name": "niket-tools",
+  "owner": {
+    "name": "niket"
+  },
+  "plugins": [
+    {
+      "name": "fleapit",
+      "source": "./",
+      "description": "Search torrents from curated sources, download via WebTorrent, and stream video straight to VLC."
+    }
+  ]
+}

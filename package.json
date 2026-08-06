@@ -1,0 +1,53 @@
+{
+  "name": "fleapit",
+  "version": "0.1.0",
+  "description": "MCP server for AI agents: search torrents from curated sources, download via WebTorrent, and stream video straight to VLC.",
+  "type": "module",
+  "bin": {
+    "fleapit": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "torrent",
+    "webtorrent",
+    "vlc",
+    "streaming",
+    "ai-agent"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nikets40/fleapit.git"
+  },
+  "homepage": "https://github.com/nikets40/fleapit#readme",
+  "bugs": {
+    "url": "https://github.com/nikets40/fleapit/issues"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "uint8-util": "2.2.6",
+    "webtorrent": "^2.4.1",
+    "zod": "^3.24.0"
+  },
+  "overrides": {
+    "uint8-util": "2.2.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
